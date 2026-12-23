@@ -1,0 +1,35 @@
+# Dependencies
+node_modules/
+.yarn/cache/
+.yarn/install-state.gz
+.yarn/build-state.yml
+.pnp.*
+
+# Environment & secrets (NEVER commit!)
+.env
+.env.local
+.env.*.local
+*.env
+!*.env.example
+deployer.json
+mnemonic.txt
+
+# Build outputs
+.next/
+out/
+dist/
+build/
+**/packages/hardhat/artifacts/
+**/packages/hardhat/cache/
+**/packages/hardhat/types/
+**/packages/hardhat/typechain-types/
+**/packages/nextjs/.next/
+**/packages/nextjs/out/
+
+# OS & IDE
+.DS_Store
+Thumbs.db
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*

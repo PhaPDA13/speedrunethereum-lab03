@@ -1,0 +1,69 @@
+{
+  "mssv": "23120315",
+  "course": "Blockchain - LAB 03",
+  "github_repo": "https://github.com/<USERNAME>/<REPO_NAME>",
+  "student_name": "",
+  "wallet_address": "",
+  "challenges": [
+    {
+      "id": 0,
+      "name": "Tokenization",
+      "folder": "00-challenge-tokenization",
+      "url": "https://speedrunethereum.com/challenge/tokenization",
+      "contract_address": "TBD",
+      "vercel_url": "TBD",
+      "screenshot": "screenshots/challenge_0_tokenization.png",
+      "local_test_status": "PASS (3/3)"
+    },
+    {
+      "id": 1,
+      "name": "Crowdfunding",
+      "folder": "01-challenge-crowdfunding",
+      "url": "https://speedrunethereum.com/challenge/crowdfunding",
+      "contract_address": "TBD",
+      "vercel_url": "TBD",
+      "screenshot": "screenshots/challenge_1_crowdfunding.png",
+      "local_test_status": "PASS (13/13)"
+    },
+    {
+      "id": 2,
+      "name": "Token Vendor",
+      "folder": "02-challenge-token-vendor",
+      "url": "https://speedrunethereum.com/challenge/token-vendor",
+      "contract_address": "TBD",
+      "vercel_url": "TBD",
+      "screenshot": "screenshots/challenge_2_token_vendor.png",
+      "local_test_status": "PASS (13/13)"
+    },
+    {
+      "id": 3,
+      "name": "Dice Game",
+      "folder": "03-challenge-dice-game",
+      "url": "https://speedrunethereum.com/challenge/dice-game",
+      "contract_address": "TBD",
+      "vercel_url": "TBD",
+      "screenshot": "screenshots/challenge_3_dice_game.png",
+      "local_test_status": "PASS (8/8)"
+    },
+    {
+      "id": 4,
+      "name": "Build a DEX",
+      "folder": "04-challenge-dex",
+      "url": "https://speedrunethereum.com/challenge/dex",
+      "contract_address": "TBD",
+      "vercel_url": "TBD",
+      "screenshot": "screenshots/challenge_4_dex.png",
+      "local_test_status": "PASS (12/12)"
+    },
+    {
+      "id": 5,
+      "name": "Oracles",
+      "folder": "05-challenge-oracles",
+      "url": "https://speedrunethereum.com/challenge/oracles",
+      "contract_address": "TBD",
+      "vercel_url": "TBD",
+      "screenshot": "screenshots/challenge_5_oracles.png",
+      "local_test_status": "PASS (81/81)"
+    }
+  ]
+}
