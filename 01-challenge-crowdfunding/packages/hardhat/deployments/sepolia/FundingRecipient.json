@@ -1,0 +1,87 @@
+{
+  "address": "0xf4a6d50c8fd131868e05755420bf8e79c27d63b1",
+  "abi": [
+    {
+      "inputs": [],
+      "name": "complete",
+      "outputs": [],
+      "stateMutability": "payable",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "completed",
+      "outputs": [
+        {
+          "internalType": "bool",
+          "name": "",
+          "type": "bool"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    }
+  ],
+  "contractName": "FundingRecipient",
+  "sourceName": "contracts/FundingRecipient.sol",
+  "bytecode": "0x6080604052348015600e575f80fd5b50609b8061001b5f395ff3fe6080604052600436106025575f3560e01c8063522e11771460295780639d9a7fe914603b575b5f80fd5b60395f805460ff19166001179055565b005b3480156045575f80fd5b505f5460519060ff1681565b604051901515815260200160405180910390f3fea2646970667358221220d805cde88646f124a77361bc6f3c865b6a16cbf68309ed9d1d4f14d3b1f027bb64736f6c63430008140033",
+  "deployedBytecode": "0x6080604052600436106025575f3560e01c8063522e11771460295780639d9a7fe914603b575b5f80fd5b60395f805460ff19166001179055565b005b3480156045575f80fd5b505f5460519060ff1681565b604051901515815260200160405180910390f3fea2646970667358221220d805cde88646f124a77361bc6f3c865b6a16cbf68309ed9d1d4f14d3b1f027bb64736f6c63430008140033",
+  "linkReferences": {},
+  "deployedLinkReferences": {},
+  "immutableReferences": {},
+  "inputSourceName": "project/contracts/FundingRecipient.sol",
+  "devdoc": {
+    "kind": "dev",
+    "methods": {},
+    "version": 1
+  },
+  "evm": {
+    "gasEstimates": {
+      "creation": {
+        "codeDepositCost": "31000",
+        "executionCost": "79",
+        "totalCost": "31079"
+      },
+      "external": {
+        "complete()": "24308",
+        "completed()": "2296"
+      }
+    }
+  },
+  "metadata": "{\"compiler\":{\"version\":\"0.8.20+commit.a1b79de6\"},\"language\":\"Solidity\",\"output\":{\"abi\":[{\"inputs\":[],\"name\":\"complete\",\"outputs\":[],\"stateMutability\":\"payable\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"completed\",\"outputs\":[{\"internalType\":\"bool\",\"name\":\"\",\"type\":\"bool\"}],\"stateMutability\":\"view\",\"type\":\"function\"}],\"devdoc\":{\"kind\":\"dev\",\"methods\":{},\"version\":1},\"userdoc\":{\"kind\":\"user\",\"methods\":{},\"version\":1}},\"settings\":{\"compilationTarget\":{\"project/contracts/FundingRecipient.sol\":\"FundingRecipient\"},\"evmVersion\":\"shanghai\",\"libraries\":{},\"metadata\":{\"bytecodeHash\":\"ipfs\",\"useLiteralContent\":true},\"optimizer\":{\"enabled\":true,\"runs\":200},\"remappings\":[\"project/:hardhat/=npm/hardhat@3.25.0/\"]},\"sources\":{\"project/contracts/FundingRecipient.sol\":{\"content\":\"// SPDX-License-Identifier: MIT\\r\\npragma solidity 0.8.20; // Do not change the solidity version as it negatively impacts submission grading\\r\\n\\r\\ncontract FundingRecipient {\\r\\n    bool public completed;\\r\\n\\r\\n    function complete() public payable {\\r\\n        completed = true;\\r\\n    }\\r\\n}\\r\\n\",\"keccak256\":\"0x6a1fe15a5076ea8f4015c4ecf31aaae6a9fadc3c79a56a5aafc6d332cd2d358b\",\"license\":\"MIT\"}},\"version\":1}",
+  "storageLayout": {
+    "storage": [
+      {
+        "astId": 8295,
+        "contract": "project/contracts/FundingRecipient.sol:FundingRecipient",
+        "label": "completed",
+        "offset": 0,
+        "slot": "0",
+        "type": "t_bool"
+      }
+    ],
+    "types": {
+      "t_bool": {
+        "encoding": "inplace",
+        "label": "bool",
+        "numberOfBytes": "1"
+      }
+    }
+  },
+  "userdoc": {
+    "kind": "user",
+    "methods": {},
+    "version": 1
+  },
+  "argsData": "0x",
+  "transaction": {
+    "hash": "0x68c33085ec286bef6677b7cf9e674df76f23ec23ebb56e1346865ea5ade7df8b",
+    "nonce": "0x1",
+    "origin": "0x89f6194e5c9cc42bed0cc68a6b85332c686a5a1e"
+  },
+  "receipt": {
+    "blockHash": "0xd1216489781ff3b677beeb5bcb98051ae487acbaea4116a04a4482ae784a71ca",
+    "blockNumber": "0xbd73ec",
+    "transactionIndex": "0x88"
+  }
+}
