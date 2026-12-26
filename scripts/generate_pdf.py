@@ -58,94 +58,104 @@ def main():
         ("Link GitHub", data.get("github_repo", "")),
     ]
     if data.get("wallet_address"):
-        info_rows.append(("Ví nộp bài", data["wallet_address"]))
+        info_rows.append(("Ví nộp bài (SRE)", data["wallet_address"]))
+    if data.get("deployer_wallet"):
+        info_rows.append(("Ví deploy Sepolia", data["deployer_wallet"]))
 
     for label, val in info_rows:
         pdf.set_font("ArialVN", "B", 10.5)
-        pdf.cell(35, 7.5, f"{label}:", new_x="RIGHT", new_y="TOP")
+        pdf.cell(40, 7.5, f"{label}:", new_x="RIGHT", new_y="TOP")
         pdf.set_font("ArialVN", "", 10.5)
         if str(val).startswith("http") and "<" not in str(val):
             pdf.set_text_color(17, 85, 204)
-            pdf.multi_cell(145, 7.5, str(val), link=str(val))
+            pdf.multi_cell(140, 7.5, str(val), link=str(val), new_x="LMARGIN", new_y="NEXT")
             pdf.set_text_color(25, 25, 25)
         else:
-            pdf.multi_cell(145, 7.5, str(val))
+            pdf.multi_cell(140, 7.5, str(val), new_x="LMARGIN", new_y="NEXT")
 
     pdf.ln(8)
     pdf.set_font("ArialVN", "B", 12)
-    pdf.cell(0, 8, "Danh sách challenge (0 - 5)", new_x="LMARGIN", new_y="NEXT")
+    pdf.cell(0, 8, "Tổng hợp 6 challenge (0 - 5)", new_x="LMARGIN", new_y="NEXT")
     pdf.ln(2)
 
-    col_w = [10, 34, 34, 56, 46]
-    headers = ["#", "Challenge", "Test local", "Contract (Sepolia)", "Link Vercel"]
+    col_w = [8, 28, 24, 24, 48, 48]
+    headers = ["#", "Challenge", "Test local", "Kết quả", "Contract (Sepolia)", "Link Vercel"]
     pdf.set_fill_color(238, 241, 245)
-    pdf.set_font("ArialVN", "B", 9.5)
+    pdf.set_font("ArialVN", "B", 8.5)
     for w, h in zip(col_w, headers):
         pdf.cell(w, 8.5, h, border=1, fill=True, align="C")
     pdf.ln()
 
-    pdf.set_font("ArialVN", "", 9)
+    pdf.set_font("ArialVN", "", 8)
     for ch in data["challenges"]:
+        addr = ch.get("contract_address", "-")
+        etherscan_url = f"https://sepolia.etherscan.io/address/{addr}" if addr.startswith("0x") else ""
+        addr_short = f"{addr[:8]}...{addr[-6:]}" if len(addr) > 18 else addr
+        vurl = ch.get("vercel_url", "-")
+        vurl_short = vurl.replace("https://", "") if vurl.startswith("http") else vurl
+        if len(vurl_short) > 29:
+            vurl_short = vurl_short[:26] + "..."
+
         pdf.cell(col_w[0], 8.5, str(ch["id"]), border=1, align="C")
         pdf.cell(col_w[1], 8.5, ch["name"], border=1)
         pdf.cell(col_w[2], 8.5, ch.get("local_test_status", "-"), border=1, align="C")
-        addr = ch.get("contract_address", "TBD")
-        if addr == "TBD":
-            addr = "-"
-        elif len(addr) > 22:
-            addr = addr[:10] + "..." + addr[-8:]
-        pdf.cell(col_w[3], 8.5, addr, border=1, align="C")
-        vurl = ch.get("vercel_url", "TBD")
-        if vurl == "TBD":
-            vurl = "-"
-        elif len(vurl) > 26:
-            vurl = vurl.replace("https://", "")[:24] + "..."
-        pdf.cell(col_w[4], 8.5, vurl, border=1, align="C")
+        pdf.set_text_color(21, 128, 61)
+        pdf.set_font("ArialVN", "B", 8)
+        pdf.cell(col_w[3], 8.5, ch.get("submission_status", "-"), border=1, align="C")
+        pdf.set_font("ArialVN", "", 8)
+        pdf.set_text_color(17, 85, 204)
+        pdf.cell(col_w[4], 8.5, addr_short, border=1, align="C", link=etherscan_url)
+        pdf.cell(col_w[5], 8.5, vurl_short, border=1, align="C", link=vurl if vurl.startswith("http") else "")
+        pdf.set_text_color(25, 25, 25)
         pdf.ln()
 
     pdf.ln(6)
     pdf.set_font("ArialVN", "", 9.5)
-    pdf.set_text_color(70, 70, 70)
-    pdf.multi_cell(0, 5.5, "Ghi chú: Cả 6 challenge đều đã code xong và pass toàn bộ test local (130/130). Ảnh chụp màn hình submit của từng bài nằm ở các trang sau.")
+    pdf.set_text_color(60, 60, 60)
+    pdf.multi_cell(
+        0,
+        5.5,
+        "Cả 6 challenge (0 đến 5) đều pass hết test local (130/130), đã deploy và verify trên Sepolia Etherscan, "
+        "deploy frontend lên Vercel và được SpeedRunEthereum chấp nhận (ACCEPTED, 60/140 XP). "
+        "Ảnh chụp màn hình minh chứng của từng bài nằm ở các trang tiếp theo.",
+    )
     pdf.set_text_color(25, 25, 25)
 
     # Các trang chi tiết từng challenge
     for ch in data["challenges"]:
         pdf.add_page()
         pdf.set_font("ArialVN", "B", 14)
-        pdf.cell(0, 9, f"Challenge {ch['id']}: {ch['name']}", new_x="LMARGIN", new_y="NEXT")
+        pdf.cell(0, 9, f"Challenge {ch['id']}: {ch['name']}  ({ch.get('submission_status', '')})", new_x="LMARGIN", new_y="NEXT")
         pdf.set_draw_color(200, 200, 200)
         pdf.line(15, pdf.get_y(), 195, pdf.get_y())
         pdf.ln(4)
 
-        contract_val = ch.get("contract_address", "-")
+        contract_addr = ch.get("contract_address", "-")
+        etherscan_url = f"https://sepolia.etherscan.io/address/{contract_addr}" if contract_addr.startswith("0x") else "-"
         vercel_val = ch.get("vercel_url", "-")
-        if contract_val == "TBD":
-            contract_val = "-"
-        if vercel_val == "TBD":
-            vercel_val = "-"
 
         details = [
             ("Thư mục", ch["folder"]),
             ("Link challenge", ch["url"]),
             ("Test local", ch.get("local_test_status", "-")),
-            ("Contract Sepolia", contract_val),
+            ("Trạng thái nộp", ch.get("submission_status", "-")),
+            ("Contract Sepolia", etherscan_url),
             ("Link Vercel", vercel_val),
         ]
         for label, val in details:
-            pdf.set_font("ArialVN", "B", 10)
-            pdf.cell(40, 6.5, f"{label}:", new_x="RIGHT", new_y="TOP")
-            pdf.set_font("ArialVN", "", 10)
+            pdf.set_font("ArialVN", "B", 9.5)
+            pdf.cell(36, 6.5, f"{label}:", new_x="RIGHT", new_y="TOP")
+            pdf.set_font("ArialVN", "", 9.5)
             if str(val).startswith("http"):
                 pdf.set_text_color(17, 85, 204)
-                pdf.multi_cell(140, 6.5, str(val), link=str(val))
+                pdf.multi_cell(144, 6.5, str(val), link=str(val), new_x="LMARGIN", new_y="NEXT")
                 pdf.set_text_color(25, 25, 25)
             else:
-                pdf.multi_cell(140, 6.5, str(val))
+                pdf.multi_cell(144, 6.5, str(val), new_x="LMARGIN", new_y="NEXT")
 
-        pdf.ln(5)
+        pdf.ln(4)
         pdf.set_font("ArialVN", "B", 10.5)
-        pdf.cell(0, 7, "Ảnh chụp minh chứng submit:", new_x="LMARGIN", new_y="NEXT")
+        pdf.cell(0, 7, "Ảnh chụp màn hình minh chứng trên SpeedRunEthereum:", new_x="LMARGIN", new_y="NEXT")
         pdf.ln(2)
 
         img_path = os.path.join(ROOT, ch["screenshot"])
@@ -156,32 +166,6 @@ def main():
             ratio = min(max_w / iw, max_h / ih)
             draw_w, draw_h = iw * ratio, ih * ratio
             pdf.image(img_path, x=15 + (max_w - draw_w) / 2, w=draw_w, h=draw_h)
-        else:
-            y0 = pdf.get_y()
-            pdf.set_draw_color(190, 190, 190)
-            pdf.set_fill_color(249, 249, 249)
-            pdf.rect(15, y0, 180, 90, "DF")
-            pdf.set_y(y0 + 38)
-            pdf.set_font("ArialVN", "", 10)
-            pdf.set_text_color(130, 130, 130)
-            pdf.cell(0, 7, f"(Chèn ảnh {ch['screenshot']} vào đây)", align="C")
-            pdf.set_text_color(25, 25, 25)
-
-    # Ảnh tổng quan profile nếu có
-    profile_path = os.path.join(ROOT, "screenshots", "profile_overview.png")
-    if os.path.exists(profile_path):
-        pdf.add_page()
-        pdf.set_font("ArialVN", "B", 14)
-        pdf.cell(0, 9, "Trang profile SpeedRunEthereum", new_x="LMARGIN", new_y="NEXT")
-        pdf.set_draw_color(200, 200, 200)
-        pdf.line(15, pdf.get_y(), 195, pdf.get_y())
-        pdf.ln(5)
-        with Image.open(profile_path) as im:
-            iw, ih = im.size
-        max_w, max_h = 180.0, 220.0
-        ratio = min(max_w / iw, max_h / ih)
-        draw_w, draw_h = iw * ratio, ih * ratio
-        pdf.image(profile_path, x=15 + (max_w - draw_w) / 2, w=draw_w, h=draw_h)
 
     pdf.output(out_path)
     print(f"Generated: {out_path}")
